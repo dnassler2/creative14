@@ -1,0 +1,127 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050301;
+  color: rgba(255, 210, 140, 0.85);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#crt {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+:root {
+  --accent-rgb: 255, 190, 90;
+  --accent-text: 255, 232, 195;
+}
+
+.hud {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.56);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0.48;
+  transition: opacity 0.28s ease, border-color 0.28s ease;
+  z-index: 10;
+}
+
+.hud:hover,
+.hud:focus-within {
+  opacity: 0.98;
+  border-color: rgba(var(--accent-rgb), 0.45);
+}
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud .swatch {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.hud .swatch[data-phosphor="0"] {
+  background: #ffa222;
+}
+
+.hud .swatch[data-phosphor="1"] {
+  background: #3aff6c;
+}
+
+.hud .swatch[data-phosphor="2"] {
+  background: linear-gradient(135deg, #f2f2f2 50%, #1c1c1c 50%);
+}
+
+.hud .swatch[data-phosphor="3"] {
+  background: #40e4ff;
+}
+
+.hud .swatch.active {
+  border-color: #fff;
+  transform: scale(1.16);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.75);
+}
+
+.hud .swatch:hover {
+  transform: scale(1.2);
+}
+
+.hud-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(var(--accent-rgb), 0.2);
+}
+
+.hud button {
+  appearance: none;
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--accent-rgb), 0.06);
+  color: rgba(var(--accent-text), 0.9);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.hud button:hover {
+  background: rgba(var(--accent-rgb), 0.2);
+  border-color: rgba(var(--accent-rgb), 0.52);
+  color: #fff;
+}
+
+.hud button:active {
+  transform: scale(0.96);
+}

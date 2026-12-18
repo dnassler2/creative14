@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VT-Macro // Phosphor Raster Terminal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23080502'/%3E%3Crect x='3' y='4' width='10' height='2' fill='%23ffa222'/%3E%3Crect x='3' y='8' width='6' height='2' fill='%23ffa222'/%3E%3Crect x='10' y='10' width='3' height='3' fill='%23fff2c8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="crt" aria-label="Close-up retro CRT terminal typing animation"></canvas>
+
+  <nav class="hud" aria-label="Display controls">
+    <div class="swatches" role="group" aria-label="Color scheme">
+      <button class="swatch active" type="button" data-phosphor="0" title="P3 Amber (C)" aria-label="Amber color scheme"></button>
+      <button class="swatch" type="button" data-phosphor="1" title="P31 Green (C)" aria-label="Green color scheme"></button>
+      <button class="swatch" type="button" data-phosphor="2" title="Black &amp; White (C)" aria-label="Black and white color scheme"></button>
+      <button class="swatch" type="button" data-phosphor="3" title="P11 Cyan (C)" aria-label="Cyan color scheme"></button>
+    </div>
+    <span class="hud-sep" aria-hidden="true"></span>
+    <button id="btn-phosphor" type="button" title="Cycle phosphor color (C)">P3 AMBER</button>
+    <button id="btn-zoom" type="button" title="Cycle zoom mode (Z)">AUTO SHOTS</button>
+    <button id="btn-sound" type="button" title="Toggle synthesized key clicks &amp; hum (M)">AUDIO OFF</button>
+    <button id="btn-pause" type="button" title="Pause / Resume (Space)">PAUSE</button>
+  </nav>
+
+  <script src="font.js"></script>
+  <script src="commands.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
