@@ -818,7 +818,6 @@
   const btnZoom = document.getElementById('btn-zoom');
   const btnSound = document.getElementById('btn-sound');
   const btnPause = document.getElementById('btn-pause');
-  const swatches = Array.from(document.querySelectorAll('.swatch'));
 
   function syncLabels() {
     const pal = PHOSPHORS[phosphorIdx];
@@ -828,18 +827,7 @@
     btnPause.textContent = paused ? 'RESUME' : 'PAUSE';
     document.documentElement.style.setProperty('--accent-rgb', pal.main.join(', '));
     document.documentElement.style.setProperty('--accent-text', pal.core.join(', '));
-    swatches.forEach((s, idx) => s.classList.toggle('active', idx === phosphorIdx));
   }
-
-  swatches.forEach((s) => {
-    s.addEventListener('click', () => {
-      const idx = Number(s.dataset.phosphor);
-      if (!Number.isNaN(idx) && idx >= 0 && idx < PHOSPHORS.length) {
-        phosphorIdx = idx;
-        syncLabels();
-      }
-    });
-  });
 
   btnPhosphor.addEventListener('click', () => {
     phosphorIdx = (phosphorIdx + 1) % PHOSPHORS.length;
